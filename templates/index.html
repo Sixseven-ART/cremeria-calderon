@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cremería Calderón</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header class="encabezado">
+    <h1>🧀 CREMERÍA CALDERÓN</h1>
+    <p>Calidad y frescura para tu hogar</p>
+</header>
+
+<main class="contenedor">
+
+    <!-- CATALOGO -->
+
+    <section class="catalogo">
+
+        <h2>Nuestros productos</h2>
+
+        <div class="productos">
+
+            {% for producto in productos %}
+
+            <article class="producto">
+
+                <span class="categoria">
+                    {{ producto.categoria }}
+                </span>
+
+                <h3>{{ producto.nombre }}</h3>
+
+                <p class="precio">
+                    ${{ "%.2f"|format(producto.precio) }}
+                </p>
+
+                <button
+                    class="btn-agregar"
+                    data-nombre="{{ producto.nombre }}"
+                    data-precio="{{ producto.precio }}">
+                    Agregar al carrito
+                </button>
+
+            </article>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+    <!-- CARRITO -->
+
+    <section class="carrito">
+
+        <h2>🛒 Mi carrito</h2>
+
+        <div id="lista-carrito">
+            <p>Tu carrito está vacío.</p>
+        </div>
+
+        <h3>
+            Total: $<span id="total">0.00</span>
+        </h3>
+
+        <button id="btn-finalizar">
+            Finalizar compra
+        </button>
+
+    </section>
+
+    <!-- DATOS DEL CLIENTE -->
+
+    <section id="formulario-pedido" class="formulario-pedido" hidden>
+
+        <h2>📋 Datos del cliente</h2>
+
+        <p>Completa tus datos para realizar tu pedido.</p>
+
+        <form id="form-cliente">
+
+            <label for="nombre-cliente">
+                Nombre completo:
+            </label>
+
+            <input
+                type="text"
+                id="nombre-cliente"
+                placeholder="Escribe tu nombre"
+                maxlength="80"
+                required>
+
+            <label for="direccion-cliente">
+                Dirección de entrega:
+            </label>
+
+            <textarea
+                id="direccion-cliente"
+                placeholder="Calle, número, colonia y municipio"
+                maxlength="250"
+                rows="3"
+                required></textarea>
+
+            <button type="submit">
+                Confirmar pedido
+            </button>
+
+            <button type="button" id="btn-cancelar">
+                Cancelar
+            </button>
+
+        </form>
+
+    </section>
+
+    <!-- TICKET -->
+
+    <section id="ticket" class="ticket" hidden>
+
+        <h2>🧀 CREMERÍA CALDERÓN</h2>
+
+        <h3>TICKET DE COMPRA</h3>
+
+        <p id="fecha"></p>
+
+        <p id="nombre-ticket"></p>
+
+        <p id="direccion-ticket"></p>
+
+        <hr>
+
+        <div id="detalle-ticket"></div>
+
+        <hr>
+
+        <h3 id="total-ticket"></h3>
+
+        <p>¡Gracias por tu compra!</p>
+
+        <button id="btn-imprimir">
+            Imprimir ticket
+        </button>
+
+    </section>
+
+</main>
+
+<footer>
+    <p>Cremería Calderón | Gracias por tu preferencia</p>
+</footer>
+
+<script>
+
+// =================================
+// VARIABLES
+// =================================
+
+let carrito = [];
+
+const lista = document.getElementById("lista-carrito");
+const totalElemento = document.getElementById("total");
+
+const formulario = document.getElementById("formulario-pedido");
+const formCliente = document.getElementById("form-cliente");
+
+const ticket = document.getElementById("ticket");
+
+// =================================
+// AGREGAR PRODUCTOS
+// =================================
+
+document.addEventListener("click", function(event) {
+
+    const boton = event.target.closest(".btn-agregar");
+
+    if (!boton) return;
+
+    const nombre = boton.dataset.nombre;
+    const precio = Number(boton.dataset.precio);
+
+    agregar(nombre, precio);
+
+});
+
+function agregar(nombre, precio) {
+
+    let producto = carrito.find(
+        p => p.nombre === nombre
+    );
+
+    if (producto) {
+
+        producto.cantidad++;
+
+    } else {
+
+        carrito.push({
+            nombre: nombre,
+            precio: precio,
+            cantidad: 1
+        });
+
+    }
+
+    actualizarCarrito();
+
+}
+
+// =================================
+// ACTUALIZAR CARRITO
+// =================================
+
+function actualizarCarrito() {
+
+    lista.innerHTML = "";
+
+    let total = 0;
+
+    if (carrito.length === 0) {
+
+        lista.innerHTML = "<p>Tu carrito está vacío.</p>";
+
+    } else {
+
+        carrito.forEach((producto, indice) => {
+
+            let subtotal = producto.precio * producto.cantidad;
+
+            total += subtotal;
+
+            const item = document.createElement("div");
+            item.className = "item";
+
+            const nombre = document.createElement("span");
+
+            nombre.textContent =
+                producto.nombre + " x " + producto.cantidad;
+
+            const precio = document.createElement("span");
+
+            precio.textContent = "$" + subtotal.toFixed(2);
+
+            const boton = document.createElement("button");
+
+            boton.textContent = "Quitar";
+
+            boton.addEventListener("click", function() {
+
+                eliminar(indice);
+
+            });
+
+            item.append(nombre, precio, boton);
+
+            lista.appendChild(item);
+
+        });
+
+    }
+
+    totalElemento.textContent = total.toFixed(2);
+
+}
+
+// =================================
+// ELIMINAR PRODUCTOS
+// =================================
+
+function eliminar(indice) {
+
+    carrito.splice(indice, 1);
+
+    actualizarCarrito();
+
+}
+
+// =================================
+// MOSTRAR FORMULARIO
+// =================================
+
+document.getElementById("btn-finalizar").addEventListener(
+    "click",
+    function() {
+
+        if (carrito.length === 0) {
+
+            alert("Primero agrega productos al carrito.");
+
+            return;
+
+        }
+
+        formulario.hidden = false;
+
+        formulario.scrollIntoView({
+            behavior: "smooth"
+        });
+
+    }
+);
+
+// =================================
+// CANCELAR PEDIDO
+// =================================
+
+document.getElementById("btn-cancelar").addEventListener(
+    "click",
+    function() {
+
+        formulario.hidden = true;
+
+        formCliente.reset();
+
+    }
+);
+
+// =================================
+// CONFIRMAR PEDIDO
+// =================================
+
+formCliente.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    if (carrito.length === 0) {
+
+        alert("Tu carrito está vacío.");
+
+        return;
+
+    }
+
+    const nombreCliente =
+        document.getElementById("nombre-cliente").value.trim();
+
+    const direccionCliente =
+        document.getElementById("direccion-cliente").value.trim();
+
+    if (!nombreCliente || !direccionCliente) {
+
+        alert("Completa todos los datos.");
+
+        return;
+
+    }
+
+    let total = 0;
+
+    const detalle = document.getElementById("detalle-ticket");
+
+    detalle.innerHTML = "";
+
+    carrito.forEach(producto => {
+
+        let subtotal = producto.precio * producto.cantidad;
+
+        total += subtotal;
+
+        const renglon = document.createElement("p");
+
+        renglon.textContent =
+            producto.nombre +
+            " x " + producto.cantidad +
+            " = $" + subtotal.toFixed(2);
+
+        detalle.appendChild(renglon);
+
+    });
+
+    // DATOS DEL TICKET
+
+    document.getElementById("fecha").textContent =
+        "Fecha: " + new Date().toLocaleString("es-MX");
+
+    document.getElementById("nombre-ticket").textContent =
+        "Cliente: " + nombreCliente;
+
+    document.getElementById("direccion-ticket").textContent =
+        "Dirección: " + direccionCliente;
+
+    document.getElementById("total-ticket").textContent =
+        "TOTAL: $" + total.toFixed(2);
+
+    // MOSTRAR TICKET
+
+    formulario.hidden = true;
+
+    ticket.hidden = false;
+
+    ticket.scrollIntoView({
+        behavior: "smooth"
+    });
+
+});
+
+// =================================
+// IMPRIMIR TICKET
+// =================================
+
+document.getElementById("btn-imprimir").addEventListener(
+    "click",
+    function() {
+
+        window.print();
+
+    }
+);
+
+</script>
+
+</body>
+</html>

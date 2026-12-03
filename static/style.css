@@ -1,0 +1,358 @@
+/* =====================================
+   CREMERIA CALDERON
+   DISEÑO GENERAL
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f7f5ed;
+    color: #333;
+    min-height: 100vh;
+}
+
+/* ENCABEZADO */
+
+.encabezado {
+    width: 100%;
+    background: linear-gradient(135deg, #164d35, #287a50);
+    color: white;
+    text-align: center;
+    padding: 45px 20px;
+}
+
+.encabezado h1 {
+    font-size: 36px;
+    margin-bottom: 12px;
+    letter-spacing: 1px;
+}
+
+.encabezado p {
+    font-size: 17px;
+    color: #e4f0e7;
+}
+
+/* CONTENEDOR */
+
+.contenedor {
+    width: 92%;
+    max-width: 1200px;
+    margin: 40px auto;
+}
+
+/* TITULOS */
+
+h2 {
+    color: #205b3c;
+    font-size: 28px;
+    margin-bottom: 25px;
+}
+
+/* CATALOGO */
+
+.catalogo {
+    width: 100%;
+    margin-bottom: 45px;
+}
+
+.productos {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    width: 100%;
+}
+
+/* TARJETAS */
+
+.producto {
+    background: white;
+    padding: 28px 20px;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 5px 18px rgba(0,0,0,0.07);
+    transition: transform 0.3s, box-shadow 0.3s;
+    border: 1px solid #eee;
+    min-width: 0;
+}
+
+.producto:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+}
+
+.producto h3 {
+    font-size: 20px;
+    margin: 18px 0;
+    color: #333;
+}
+
+/* CATEGORIAS */
+
+.categoria {
+    display: inline-block;
+    background: #e5f1e7;
+    color: #287a50;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* PRECIOS */
+
+.precio {
+    color: #287a50;
+    font-size: 25px;
+    font-weight: bold;
+    margin: 18px 0;
+}
+
+/* BOTONES */
+
+button {
+    background: #287a50;
+    color: white;
+    border: none;
+    padding: 13px 18px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+button:hover {
+    background: #164d35;
+}
+
+.btn-agregar {
+    width: 100%;
+}
+
+/* CARRITO */
+
+.carrito {
+    background: white;
+    width: 100%;
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 5px 18px rgba(0,0,0,0.07);
+    border: 1px solid #eee;
+}
+
+.carrito h2 {
+    border-bottom: 2px solid #e5f1e7;
+    padding-bottom: 15px;
+}
+
+.carrito h3 {
+    color: #205b3c;
+    margin-top: 25px;
+    font-size: 23px;
+}
+
+/* PRODUCTOS DEL CARRITO */
+
+.item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 17px 0;
+    border-bottom: 1px solid #eee;
+    flex-wrap: wrap;
+}
+
+.item span {
+    font-size: 15px;
+}
+
+/* FORMULARIO DEL CLIENTE */
+
+.formulario-pedido {
+    background: white;
+    width: 100%;
+    max-width: 650px;
+    margin: 40px auto;
+    padding: 35px;
+    border-radius: 16px;
+    box-shadow: 0 5px 18px rgba(0,0,0,0.08);
+}
+
+.formulario-pedido h2 {
+    margin-bottom: 12px;
+}
+
+.formulario-pedido > p {
+    color: #666;
+    margin-bottom: 25px;
+}
+
+.formulario-pedido label {
+    display: block;
+    color: #205b3c;
+    font-weight: bold;
+    margin: 18px 0 8px;
+}
+
+.formulario-pedido input,
+.formulario-pedido textarea {
+    display: block;
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+    outline: none;
+}
+
+.formulario-pedido input:focus,
+.formulario-pedido textarea:focus {
+    border-color: #287a50;
+    box-shadow: 0 0 0 2px rgba(40,122,80,0.12);
+}
+
+.formulario-pedido textarea {
+    resize: vertical;
+}
+
+.formulario-pedido button {
+    margin-top: 22px;
+    margin-right: 8px;
+}
+
+/* TICKET */
+
+.ticket {
+    background: white;
+    max-width: 550px;
+    width: 100%;
+    margin: 40px auto;
+    padding: 35px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.10);
+    text-align: center;
+}
+
+.ticket h2 {
+    margin-bottom: 15px;
+}
+
+.ticket h3 {
+    color: #287a50;
+    margin: 15px 0;
+}
+
+.ticket p {
+    margin: 12px 0;
+    padding-bottom: 8px;
+    border-bottom: 1px dashed #ccc;
+}
+
+.ticket button {
+    margin-top: 20px;
+}
+
+/* PIE DE PAGINA */
+
+footer {
+    background: #164d35;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    margin-top: 60px;
+}
+
+/* TABLETS */
+
+@media (max-width: 900px) {
+
+    .productos {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+/* CELULARES */
+
+@media (max-width: 600px) {
+
+    .encabezado {
+        padding: 35px 15px;
+    }
+
+    .encabezado h1 {
+        font-size: 27px;
+    }
+
+    .contenedor {
+        width: 94%;
+        margin: 25px auto;
+    }
+
+    .productos {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .producto {
+        padding: 25px 18px;
+    }
+
+    .carrito {
+        padding: 20px;
+    }
+
+    .item {
+        align-items: flex-start;
+    }
+
+    .formulario-pedido {
+        padding: 22px;
+    }
+
+    h2 {
+        font-size: 23px;
+    }
+
+}
+
+/* IMPRESION DEL TICKET */
+
+@media print {
+
+    body {
+        background: white;
+    }
+
+    body * {
+        visibility: hidden;
+    }
+
+    #ticket,
+    #ticket * {
+        visibility: visible;
+    }
+
+    #ticket {
+        display: block !important;
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        max-width: 550px;
+        margin: 0;
+        box-shadow: none;
+    }
+
+    .ticket button {
+        display: none !important;
+    }
+
+}
